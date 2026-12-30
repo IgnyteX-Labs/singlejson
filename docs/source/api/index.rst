@@ -4,7 +4,7 @@ API Reference
 Top-level package
 -----------------
 
-The main ``singlejson`` package.
+.. py:module:: singlejson
 
 singlejson exports the :class:`~singlejson.fileutils.JSONFile` class
 as well as many functions from the :mod:`singlejson.pool` module:
@@ -26,7 +26,7 @@ Exceptions thrown by the package are also exported directly from the top-level p
 * :class:`~singlejson.fileutils.JSONDeserializationError`
 
 
-.. py:data:: singlejson.DEFAULT_SERIALIZATION_SETTINGS
+.. py:data:: DEFAULT_SERIALIZATION_SETTINGS
     :type: JsonSerializationSettings
 
     The global default serialization settings instance.
@@ -42,6 +42,8 @@ Most of these are also available directly from the :mod:`singlejson` package.
    :undoc-members:
    :show-inheritance:
 
+
+.. autodata:: singlejson.fileutils.PathOrSimilar
 
 Pooling
 -------

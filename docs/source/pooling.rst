@@ -3,7 +3,7 @@
 Pooling
 ------------------------------
 
-:func:`singlejson.load()` returns a shared instance per absolute path,
+:func:`singlejson.load() <singlejson.pool.load>` returns a shared instance per absolute path,
 so different parts of your code operate on the same in-memory object.
 
 .. code-block:: python
@@ -17,16 +17,16 @@ so different parts of your code operate on the same in-memory object.
     print(a is b)  # > True
 
 You can do multiple operations on the entire pool of loaded files
-using :func:`singlejson.sync()` and :func:`singlejson.reset()`
+using :func:`singlejson.sync() <singlejson.pool.sync>` and :func:`singlejson.reset() <singlejson.pool.reset>`
 to clear the pool with and without saving.
 
 When you need to keep a copy of the on-disk file before recovery overwrites it,
 pass ``preserve=True`` (or ``None`` to defer to the instance setting) to
-:func:`singlejson.load()`; backups are written as ``<name>.old.<n>.json``.
+:func:`singlejson.load() <singlejson.pool.load>`; backups are written as ``<name>.old.<n>.json``.
 
-You can also use :func:`singlejson.close()` to remove a specific file from the pool.
+You can also use :func:`singlejson.close() <singlejson.pool.close>` to remove a specific file from the pool.
 
-I like to use :func:`singlejson.sync()` at program exit with a 3 second wait to give
+I like to use :func:`singlejson.sync() <singlejson.pool.sync>` at program exit with a 3 second wait to give
 the user time to cancel all pending writes in case of unwanted changes.
 
 .. code-block:: python

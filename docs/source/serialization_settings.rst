@@ -7,7 +7,7 @@ Overview
 --------
 
 The formatting of JSON files produced by ``singlejson`` is controlled by
-:class:`singlejson.JsonSerializationSettings`. These settings govern
+:class:`singlejson.JsonSerializationSettings <singlejson.fileutils.JsonSerializationSettings>`. These settings govern
 indentation, key ordering, ASCII escaping, and other JSON encoder options.
 Settings may be applied globally (the default for all files), per
 ``JSONFile`` instance, or passed for a single save operation.

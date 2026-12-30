@@ -5,7 +5,7 @@ Default handling
 You can specify default data to be used when the file does not exist or
 contains invalid JSON.
 This can be done in multiple ways:
-Pass these options to :class:`singlejson.JSONFile` or :func:`singlejson.load`.
+Pass these options to :class:`singlejson.JSONFile <singlejson.fileutils.JSONFile>` or :func:`singlejson.load <singlejson.pool.load>`.
 
 .. note::
     For information on default verification, see :ref:`error_handling`
@@ -79,7 +79,7 @@ or contains invalid JSON, or if the provided ``default_data`` is not JSON-serial
         print(f"Caught expected error: {e}")
 
 Preserve existing files
-""""""""""""""""""""
+"""""""""""""""""""""""
 Pass ``preserve=True`` (or set it on the ``JSONFile`` instance) to keep the
 previous on-disk file when recovery writes defaults. The old file is renamed to
 ``<name>.old.<n>.json`` so you can inspect or restore it later. ``preserve=None``
