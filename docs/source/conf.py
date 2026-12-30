@@ -69,13 +69,14 @@ extensions = [
 # Autosummary: generate stub pages for autosummary directives
 autosummary_generate = True
 
+intersphinx_mapping = {"python": ("https://docs.python.org/3", None)}
+
 templates_path = ["_templates"]
 
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
 html_theme = "furo"
-html_static_path = ["_static"]
 
 # Furo options: tweak if needed later
 html_theme_options = {
@@ -85,3 +86,19 @@ html_theme_options = {
 # Syntax highlighting styles (light/dark)
 pygments_style = "sphinx"
 pygments_dark_style = "native"
+
+
+def resolve_fileutils_alias(app, env, node, contnode):
+    """Autodoc emits class references for aliases documented as module data."""
+    if node.get("refdomain") != "py" or node.get("reftype") != "class":
+        return None
+    name = node["reftarget"]
+    if name not in {"JSONFields", "PathOrSimilar", "SensibleTopLevelJSON"}:
+        return None
+    return env.get_domain("py").resolve_xref(
+        env, node["refdoc"], app.builder, "data", f"singlejson.fileutils.{name}", node, contnode
+    )
+
+
+def setup(app):
+    app.connect("missing-reference", resolve_fileutils_alias)
