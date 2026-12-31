@@ -22,7 +22,7 @@ Loading JSON from a file:
 ```python
 import singlejson
 
-file = singlejson.load('file.json')  # Load file.json
+file = singlejson.load("file.json")  # Load file.json
 # Returns a JSONFile object which has the json property
 file.json["fun"] = True  # Edit some values in the JSONFile
 ```
@@ -55,6 +55,25 @@ the default file will be copied to the requested location.
 For more detailed information,
 visit the [documentation](https://singlejson.readthedocs.io/)
 
+
+### Development:
+The supported dev and build environment is the nix flake (use `direnv allow`, or `nix develop`).
+use it to get the same `uv` and `ruff` the ci uses.
+```shell
+# get the correct environment by either using the devShell
+nix develop                 # enter the devShell provided by the flake.nix
+# or use the provided .envrc - this will also put you inside the venv automatically
+direnv allow                # allow the provided .envrc file to be processed OR
+uv sync --group dev         # install uv managed dependencies (only needed if not inside direnv)
+uv run pytest               # tests, you can run pytest directly if inside venv (or direnv)
+ruff check                  # lint (you need to provide ruff either via flake or yourself)
+ruff format .               # format
+uv run mypy src             # typecheck
+uv run --group docs make html -C docs   # build docs
+uv build                    # build package
+```
+
+The python to build / verify against version is pinned inside flake.nix.
 
 ### Contributing:
 This is just a fun project of mine mainly to try out python packaging. 
