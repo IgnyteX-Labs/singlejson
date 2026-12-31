@@ -12,9 +12,7 @@ addopts = "-ra"
 [project]
 name = "singlejson"
 dynamic = ["version"]
-authors = [
-    { name="Qrashi", email="fritz@vibe.ac" },
-]
+authors = [{ name = "Qrashi", email = "fritz@vibe.ac" }]
 description = " Load and save json files as a global object "
 readme = "README.md"
 requires-python = ">=3.10"
@@ -36,33 +34,30 @@ write_to = "src/singlejson/__about__.py"
 fallback_version = "0+unknown"
 
 [dependency-groups]
-test = [
-    "mypy>=1.19.1",
-    "pytest>=9.0.2",
-    "ruff>=0.14.10",
-]
+test = ["mypy>=1.19.1", "pytest>=9.0.2"]  # ruff comes from the nix flake (native binary)
 docs = [
     "sphinx-substitution-extensions>=2025.12.15",
     "sphinx>=7",
     "furo>=2024.1.29",
 ]
 dev = [
-    {include-group = "test"},
-    {include-group = "docs"},
+    { include-group = "test" },
+    { include-group = "docs" },
     "pre-commit>=4.5.1",
 ]
 
 [tool.ruff]
-target-version = "py310"
+# no target-version: ruff infers the lowest supported version from
+# requires-python above, which is what a published library should target
 src = ["src", "tests"]
 exclude = ["**/__about__.py", "docs"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = [
-    "S101",  # use of assert
-    "PLR2004",  # magic values
-    "D",  # docstrings
-    "E501"
+    "S101",    # use of assert
+    "PLR2004", # magic values
+    "D",       # docstrings
+    "E501",
 ]
 
 [tool.ruff.lint]
@@ -70,4 +65,5 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.mypy]
 strict = true
-python_version = "3.10"
+# no python_version: mypy checks against the running interpreter,
+# which the nix flake pins (flake.nix: pythonVersion)
